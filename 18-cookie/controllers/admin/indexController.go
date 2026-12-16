@@ -1,0 +1,23 @@
+package admin
+
+import (
+	"fmt"
+
+	"github.com/gin-gonic/gin"
+)
+
+type IndexController struct {
+}
+
+func (con IndexController) Index(c *gin.Context) {
+	username, _ := c.Get("username") // 获取中间件设置的username
+	fmt.Println(username)
+
+	// 类型断言
+	v, ok := username.(string)
+	if ok {
+		c.String(200, "用户列表----"+v)
+	} else {
+		c.String(200, "用户列表----获取失败")
+	}
+}
